@@ -9,7 +9,7 @@
 
 3、同步工具类：
    a、阻塞队列的put take
-   b、信号量
-   c、栅栏
-   d、闭锁
+   b、信号量 Semaphore，通过信号量来控制边界
+   c、栅栏CyclicBarrier  Exchanger
+   d、闭锁 CountDownLach、FutureTask等类能够实现闭锁，通过等待其他事件来实现
 

@@ -13,5 +13,7 @@ newScheduledThreadPool 创建一个固定长度的线程池，能够延时或者
    2、关闭 shutdown（不再接受新任务，等待现有任务执行完成）和shutdownNow(粗暴的关闭所有任务，相当于电脑关机)
    3、已终止 isTerminated（判断是否已经终止） awaitTerminated（等待终止,此方法会立即调用shutdown进行关闭）
 
+3、Future、FutureTask、Callable 详见：http://www.cnblogs.com/dolphin0520/p/3949310.html
+
 
 

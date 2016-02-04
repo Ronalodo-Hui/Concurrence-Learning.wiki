@@ -1,4 +1,4 @@
-1、Executor 是一个接口 可用于管理和维护线程
+=== 1、Executor 是一个接口 可用于管理和维护线程
    Executor exec=Executors.newFixedThreadPool(100) ; //创建一个固定长度的线程池，能够容纳100个线程
 
 newFixedThreadPoolExecutor 创建固定线程数量的线程池  如果线程发生Exception,线程池会创建一个新的线程补充。
@@ -6,7 +6,7 @@ newCachedThreadPoolExecutor 将创建一个可缓存的线程池,不存在线程
 newSingleThreadPoolExecutor 将创建一个按任务顺序执行的线程,线程发生异常，会重新创建一个线程
 newScheduledThreadPool 创建一个固定长度的线程池，能够延时或者定时来执行任务。用于解决Timer中任务执行时间不同的问题,因为Timer只有一个线程。并且TimeTask发生异常之后，会终止线程，阻止后续任务的执行
 
-2、ExecutorService的生命周期：
+=== 2、ExecutorService的生命周期：
    1、运行 isShutdown
    2、关闭 shutdown（不再接受新任务，等待现有任务执行完成）和shutdownNow(粗暴的关闭所有任务，相当于电脑关机)
    3、已终止 isTerminated（判断是否已经终止） awaitTerminated（等待终止,此方法会立即调用shutdown进行关闭）

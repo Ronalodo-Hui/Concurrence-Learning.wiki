@@ -1,4 +1,6 @@
 === 1、Executor 是一个接口 可用于管理和维护线程
+   Executor执行的任务有4个周期：创建、提交、开始、完成
+   如果要取消Executor任务，已提交尚未开始的可以取消，对于那些已经开始的，只有响应取消时，才能取消。取消任务，不会对已完成的任务产生任何影响。
    Executor exec=Executors.newFixedThreadPool(100) ; //创建一个固定长度的线程池，能够容纳100个线程
 
 newFixedThreadPoolExecutor 创建固定线程数量的线程池  如果线程发生Exception,线程池会创建一个新的线程补充。

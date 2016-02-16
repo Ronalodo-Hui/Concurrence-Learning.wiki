@@ -8,3 +8,34 @@
 
 
 
+
+
+----
+**单例模式**
+* 1、简单的单例模式，在并发时并不适用。
+* 2、给获取实例的方法添加synchronized同步关键字的模式，在方法调用较为频繁时会增加开销，并不适用。而在调用不频繁时比较适合。
+* 3、而先判断instance！=null，然后又加锁，继续判断instance！=null的做法也是不可行的。因为判断第一个instance！=null时，new instance()可能正在执行。
+* 以上不能够实现同步的原因，主要是new类时的重排序和重排序时对其他线程可见造成的。因此，可以采用两种方法实现同步：
+
+class SafeSynchronizedSingleton
+{
+	private static volatile Instance instance;
+	
+	public Instance getInstance()
+	{
+		if(instance==null)
+		{
+			synchronized(SafeSynchronizedSingleton.class)
+			{
+				if(instance==null) return new Instance();
+			}
+		}
+		return instance;
+	}
+}
+
+class Instance
+{
+	
+}
+
